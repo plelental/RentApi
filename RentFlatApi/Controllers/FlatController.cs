@@ -68,5 +68,21 @@ namespace RentFlatApi.Controllers
             await _flatService.Delete(id);
             return Ok($"Flat with id = {id} deleted");
         }
+
+        [HttpGet("GetFile")]
+        public IActionResult GetFile(string fileName)
+        {
+            // VULNERABILITY: Path Traversal
+            // Allows reading arbitrary files from the server if fileName contains "../"
+            try
+            {
+                var content = System.IO.File.ReadAllText(fileName);
+                return Ok(content);
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+        }
     }
 }
