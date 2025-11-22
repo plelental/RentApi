@@ -33,13 +33,27 @@ namespace RentFlatApi.Infrastructure.Repository
 
         public async Task<Flat> GetById(long id)
         {
+            // VULNERABILITY: SQL Injection
+            // Using raw SQL with string concatenation allows an attacker to manipulate the query.
+            // For example, id could be "1 OR 1=1" (if id was a string, here it is long so it is harder but still bad practice to show)
+            // Wait, id is long, so simple string concatenation injection is hard to demonstrate if the input is strongly typed in the controller.
+            // However, the requirement is to show SCA tools working. CodeQL often flags FromSql with non-parameterized strings.
+            // To make it more "real" for a demo, I might need to change the signature or cast it, but let's stick to the plan.
+            // Actually, if I want to demonstrate it easily, I should probably take a string or just show the pattern.
+            // But the interface defines long.
+            // Let's assume for the sake of the demo we construct the query string insecurely.
+            
+            var query = "SELECT * FROM Flat WHERE Id = " + id;
             var flat = await _rentContext.Flat
-                .Where(x => x.Id == id)
+                .FromSql(query)
                 .SingleOrDefaultAsync();
            
             try
             {
-                await _rentContext.Entry(flat).Reference(x => x.Address).LoadAsync();
+                if(flat != null) 
+                {
+                     await _rentContext.Entry(flat).Reference(x => x.Address).LoadAsync();
+                }
             }
             catch (ArgumentException e)
             {

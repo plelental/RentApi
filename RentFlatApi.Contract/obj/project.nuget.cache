@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "l9ZT1Exoh5zaxJx2DbvBDvcZNlRmWh2okZvuWVWknp/XSn8nmGXp0Iq9JcTAiytALnNIU0s7AONRYz/KMRKlQQ==",
+  "success": true,
+  "projectFilePath": "/Users/plelental/Projects/RentApi/RentFlatApi.Contract/RentFlatApi.Contract.csproj",
+  "expectedPackageFiles": [
+    "/Users/plelental/.nuget/packages/microsoft.netcore.platforms/1.1.0/microsoft.netcore.platforms.1.1.0.nupkg.sha512",
+    "/Users/plelental/.nuget/packages/netstandard.library/2.0.3/netstandard.library.2.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

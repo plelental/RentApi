@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RentFlatApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+616c5e6fab76fad2acd9241707744900ee54a39d")]
 [assembly: System.Reflection.AssemblyProductAttribute("RentFlatApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RentFlatApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
